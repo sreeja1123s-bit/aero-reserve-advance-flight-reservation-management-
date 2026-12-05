@@ -1,0 +1,46 @@
+# Build output
+target/
+build/
+out/
+bin/
+
+# Runtime data and generated artefacts
+data/
+tickets/
+outbox/
+reports/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Local configuration overrides (the bundled src/main/resources/config.properties is committed)
+/config.properties
+
+# Logs
+*.log
+hs_err_pid*
+replay_pid*
+
+# IDE and editor files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+*.launch
+nbproject/
+.serenity/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Maven wrapper download cache (wrapper jar/script are committed)
+.mvn/wrapper/maven-wrapper.jar

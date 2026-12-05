@@ -1,0 +1,12 @@
+# Optional runtime overrides. Copy this file to config.properties to customise AeroReserve.
+# The application works out of the box without this file.
+#
+# database.path=data/aeroreserve.db
+# tickets.dir=tickets
+# outbox.dir=outbox
+# reports.dir=reports
+# tax.rate=0.12
+# airport.fee=250
+# business.multiplier=2.5
+# pending.hold.minutes=15
+# max.passengers=9

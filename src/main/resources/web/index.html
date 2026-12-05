@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroReserve · Flight Reservation</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="loginView" class="login-shell hidden">
+    <div class="login-card">
+        <aside class="login-hero">
+            <div class="brand brand-light">
+                <span class="brand-mark">✈</span>
+                <span>AeroReserve</span>
+            </div>
+            <h1>Your journey<br>starts here.</h1>
+            <p>Search live schedules, choose your seat and manage every trip from one place.</p>
+            <ul class="hero-points">
+                <li><span>✓</span> 10 airports and daily departures</li>
+                <li><span>✓</span> Economy and Business cabins</li>
+                <li><span>✓</span> Instant PNR and PDF e-ticket</li>
+                <li><span>✓</span> Transparent refunds on cancellation</li>
+            </ul>
+            <div class="hero-footer">Academic project · No real payments are processed</div>
+        </aside>
+
+        <section class="login-panel">
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-auth-tab="login" type="button">Sign in</button>
+                <button class="auth-tab" data-auth-tab="register" type="button">Create account</button>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <h2>Welcome back</h2>
+                <p class="muted">Sign in to continue your booking.</p>
+                <label>Email address
+                    <input type="email" name="email" id="loginEmail" placeholder="you@example.com" autocomplete="email" required>
+                </label>
+                <label>Password
+                    <input type="password" name="password" id="loginPassword" placeholder="Your password" autocomplete="current-password" required>
+                </label>
+                <div class="form-error" id="loginError"></div>
+                <button class="btn btn-primary btn-block" type="submit" id="loginButton">Sign in</button>
+                <div class="demo-box">
+                    <span>Demo accounts</span>
+                    <div class="demo-actions">
+                        <button type="button" class="btn btn-soft btn-small" data-demo="passenger">Passenger</button>
+                        <button type="button" class="btn btn-soft btn-small" data-demo="admin">Administrator</button>
+                    </div>
+                </div>
+            </form>
+
+            <form id="registerForm" class="auth-form hidden">
+                <h2>Create an account</h2>
+                <p class="muted">Register to book flights and manage your trips.</p>
+                <label>Full name
+                    <input type="text" name="fullName" id="registerName" placeholder="As per your ID" autocomplete="name" required>
+                </label>
+                <div class="field-row">
+                    <label>Email address
+                        <input type="email" name="email" id="registerEmail" placeholder="you@example.com" autocomplete="email" required>
+                    </label>
+                    <label>Mobile number
+                        <input type="tel" name="phone" id="registerPhone" placeholder="10-digit number" autocomplete="tel" required>
+                    </label>
+                </div>
+                <div class="field-row">
+                    <label>Password
+                        <input type="password" name="password" id="registerPassword" placeholder="Min. 8 characters" autocomplete="new-password" required>
+                    </label>
+                    <label>Confirm password
+                        <input type="password" name="confirmation" id="registerConfirmation" placeholder="Repeat password" autocomplete="new-password" required>
+                    </label>
+                </div>
+                <p class="hint">Use upper-case, lower-case, a digit and a special character.</p>
+                <div class="form-error" id="registerError"></div>
+                <button class="btn btn-primary btn-block" type="submit" id="registerButton">Create account</button>
+            </form>
+        </section>
+    </div>
+</div>
+
+<div id="appView" class="app hidden">
+    <header class="topbar">
+        <div class="brand">
+            <span class="brand-mark">✈</span>
+            <span>AeroReserve</span>
+        </div>
+        <nav class="main-nav">
+            <button class="nav-link active" data-nav="search" type="button">Search flights</button>
+            <button class="nav-link" data-nav="bookings" type="button">My bookings</button>
+            <button class="nav-link hidden" data-nav="admin" id="adminNav" type="button">Admin console</button>
+        </nav>
+        <div class="topbar-user">
+            <div class="avatar" id="userAvatar">A</div>
+            <div class="user-meta">
+                <strong id="userName">Passenger</strong>
+                <span id="userRole">Passenger</span>
+            </div>
+            <button class="btn btn-ghost btn-small" id="logoutButton" type="button">Sign out</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="view" id="searchView">
+            <div class="hero">
+                <div class="hero-copy">
+                    <span class="eyebrow">PASSENGER PORTAL</span>
+                    <h1>Find your next flight</h1>
+                    <p>Search live schedules, choose your seat and book in one place.</p>
+                </div>
+                <div class="hero-badge">✈ &nbsp;10 airports · 7-day schedule</div>
+                <form class="search-card" id="searchForm">
+                    <label class="search-field">
+                        <span>From</span>
+                        <select id="originSelect" required></select>
+                    </label>
+                    <button class="swap-button" id="swapButton" type="button" title="Swap airports">⇄</button>
+                    <label class="search-field">
+                        <span>To</span>
+                        <select id="destinationSelect" required></select>
+                    </label>
+                    <label class="search-field">
+                        <span>Departure date</span>
+                        <input type="date" id="dateInput" required>
+                    </label>
+                    <label class="search-field small">
+                        <span>Passengers</span>
+                        <select id="passengerSelect"></select>
+                    </label>
+                    <button class="btn btn-primary search-submit" type="submit">Search flights</button>
+                </form>
+            </div>
+
+            <div class="section-heading">
+                <div>
+                    <h2 id="resultsTitle">Upcoming departures</h2>
+                    <p class="muted" id="resultsSubtitle">Popular routes departing soon</p>
+                </div>
+                <button class="btn btn-ghost" id="upcomingButton" type="button">Show upcoming flights</button>
+            </div>
+            <div class="results-list" id="resultsList">
+                <div class="empty-state">Loading flights…</div>
+            </div>
+        </section>
+
+        <section class="view hidden" id="bookingsView">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">YOUR TRIPS</span>
+                    <h1>My bookings</h1>
+                    <p class="muted">Review itineraries, download e-tickets or cancel a reservation.</p>
+                </div>
+                <button class="btn btn-ghost" id="refreshBookings" type="button">Refresh</button>
+            </div>
+            <div id="bookingList" class="booking-list">
+                <div class="empty-state">Loading bookings…</div>
+            </div>
+        </section>
+
+        <section class="view hidden" id="adminView">
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">ADMINISTRATOR CONSOLE</span>
+                    <h1>Operations dashboard</h1>
+                    <p class="muted">Live booking, revenue and capacity overview.</p>
+                </div>
+                <div class="heading-actions">
+                    <a class="btn btn-ghost" id="exportLink" href="/api/admin/export">Export CSV</a>
+                    <button class="btn btn-ghost" id="refreshAdmin" type="button">Refresh</button>
+                </div>
+            </div>
+            <div class="subnav" id="adminSubnav">
+                <button class="subnav-link active" data-admin-tab="overview" type="button">Overview</button>
+                <button class="subnav-link" data-admin-tab="flights" type="button">Flights &amp; capacity</button>
+                <button class="subnav-link" data-admin-tab="bookings" type="button">Bookings</button>
+                <button class="subnav-link" data-admin-tab="passengers" type="button">Passengers</button>
+                <button class="subnav-link" data-admin-tab="cancellations" type="button">Cancellations</button>
+            </div>
+            <div id="adminContent" class="admin-content">
+                <div class="empty-state">Loading dashboard…</div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot" class="toast-root"></div>
+
+<script src="/app.js"></script>
+</body>
+</html>
