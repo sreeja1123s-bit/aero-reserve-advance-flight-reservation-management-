@@ -8,7 +8,9 @@ booking management, cancellations/refunds and an administrator console with repo
 The project uses a layered architecture (`UI → Controller → Service → DAO → SQLite`), prepared
 statements everywhere, transactional booking writes, PBKDF2 password hashing and reusable Swing
 components with a modern blue-and-white airline theme.
-
+## Contributors
+- Sreeja (`sreeja1123s-bit`)
+-
 ---
 
 ## 1. Features
